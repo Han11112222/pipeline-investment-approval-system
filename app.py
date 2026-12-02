@@ -12,6 +12,24 @@ from io import BytesIO
 # --------------------------------------------------------------------------
 st.set_page_config(page_title="공식 배관 투자 결재 시스템 (Pipeline Approval)", page_icon="🏗️", layout="wide")
 # --------------------------------------------------------------------------
+# [보안] 접속 비밀번호 (첫 화면 로그인)
+# --------------------------------------------------------------------------
+APP_PASSWORD = "cbm12234"
+
+if not st.session_state.get("authenticated", False):
+    st.title("🔒 배관투자 통합 관리 플랫폼")
+    st.caption("접속하려면 비밀번호를 입력하세요.")
+    with st.form("login_form"):
+        _pw_input = st.text_input("비밀번호", type="password", key="login_pw")
+        _login_clicked = st.form_submit_button("로그인", type="primary")
+    if _login_clicked:
+        if _pw_input == APP_PASSWORD:
+            st.session_state["authenticated"] = True
+            st.rerun()
+        else:
+            st.error("비밀번호가 올바르지 않습니다.")
+    st.stop()
+# --------------------------------------------------------------------------
 # [함수] 금융 계산 로직
 # --------------------------------------------------------------------------
 def manual_npv(rate, values):

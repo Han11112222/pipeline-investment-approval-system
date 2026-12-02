@@ -14,7 +14,7 @@ st.set_page_config(page_title="공식 배관 투자 결재 시스템 (Pipeline A
 # --------------------------------------------------------------------------
 # [보안] 접속 비밀번호 (첫 화면 로그인)
 # --------------------------------------------------------------------------
-APP_PASSWORD = "cbm12234"
+APP_PASSWORD = "cbm1234"
 
 if not st.session_state.get("authenticated", False):
     st.title("🔒 배관투자 통합 관리 플랫폼")
